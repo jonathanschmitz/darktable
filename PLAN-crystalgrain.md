@@ -3,6 +3,23 @@
 Stand: 19.12.2026, Basis darktable master (nach 5.6, Richtung 5.8).
 Ziel: ein Modul nach dem Vorbild von AaronFilm (physikbasierte Silberhalogenid-Simulation statt Filter), eingebaut in darktable.
 
+## Status (Fork jonathanschmitz/darktable, Branch `crystalgrain`)
+
+| Meilenstein | Status |
+|---|---|
+| M1 Modulgerüst (`src/iop/crystalgrain.c`, Registrierung CMake + iop_order) | ✅ in `9a464c93`ff (Fork-Branch) |
+| M2 Worley-Kristallfeld (CPU) | ✅ implementiert |
+| M3 Entwicklung + Poisson + Kanal-Trennung | ✅ implementiert |
+| M4 Dye-Cloud-Blur, Tiling + overlap, Fast-Pipe | ✅ implementiert |
+| M0 Build (cmake, deps, kompilieren) | ⏳ offen — vom Nutzer später |
+| M5 OpenCL-Pfad | ⏳ offen |
+| M6 Halation-Modul | ⏳ offen |
+| M7 Presets, Doku, Tests, PR | Presets ✅, Doku/Tests offen |
+
+Hinweis: vl-Parameter weichen leicht vom Entwurf ab (bewusst): `size_spread`/`sens_spread`
+haben zusätzlich `structure` (Mischung Worley ↔ Pixelrauschen) erhalten; `seed` ist ein
+Float-Slider (0 = Dateiname-Hash).
+
 ---
 
 ## 0. Ausgangslage im darktable-Code (geprüft am Master)
